@@ -11,3 +11,7 @@
 
 - 한 일: 공개 레포 yongbard/yongbard.github.io 만들고 push(14700f9), Pages 를 Actions 배포로 켬. Actions 성공, https://yongbard.github.io/ 200, 링크 21개 확인.
 - 결과: https://yongbard.github.io/
+
+## 2026-12-16 링크 추가
+
+- 한 일: gene_league_261216 의 선수 그림 비교 시험판(Claude 아티팩트) 추가.
