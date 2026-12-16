@@ -6,3 +6,8 @@
 - 데이터: yongbeom 아래 각 프로젝트 README·HISTORY 의 링크, gh repo list yongbard, 내 Claude 아티팩트 목록. GitHub Pages 는 curl 로 200 인 것만 넣음(f1-race, ai-text-adventure 는 404 라 뺌). 게임 이름은 각 페이지의 title 그대로.
 - 설정: GitHub Actions 로 src/ 만 배포(빌드 없음). Node 로 페이지 스크립트를 돌려 링크 21개·묶음 3개가 나오는 것 확인.
 - 결과 파일: src/index.html, .github/workflows/pages.yml
+
+## 2026-12-16 배포
+
+- 한 일: 공개 레포 yongbard/yongbard.github.io 만들고 push(14700f9), Pages 를 Actions 배포로 켬. Actions 성공, https://yongbard.github.io/ 200, 링크 21개 확인.
+- 결과: https://yongbard.github.io/

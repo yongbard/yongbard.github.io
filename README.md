@@ -2,7 +2,7 @@
 
 - JIRA: 없음 (취미)
 - 목적: 취미로 만든 웹 프로젝트(GitHub Pages, Claude 아티팩트) 링크를 한 페이지에 모은다.
-- 현재 상태: 페이지 완성, 로컬 커밋만 함 (2026-12-16). 레포 yongbard/yongbard.github.io 를 만들고 push 하면 https://yongbard.github.io/ 에 뜬다. push 전.
+- 현재 상태: 배포 (2026-12-16) https://yongbard.github.io/ (공개 레포 yongbard/yongbard.github.io, main push 시 Actions 가 src/ 를 배포).
 
 ## 데이터
 
@@ -33,4 +33,4 @@ links_hub_261216/
 
 - 로컬: C:\Users\USER\Desktop\yongbeom\links_hub_261216
 - 서버: 없음
-- 배포: https://yongbard.github.io/ (레포 yongbard/yongbard.github.io, 만들기 전)
+- 배포: https://yongbard.github.io/ (레포 yongbard/yongbard.github.io)
