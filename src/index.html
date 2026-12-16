@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yongbard 링크 모음</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --text: #1d1d1f; --sub: #6b6b70;
+    --line: #e3e1da; --gh: #2f6f4f; --ai: #b5562c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141416; --card: #1e1e21; --text: #ececee; --sub: #9a9aa2;
+      --line: #2c2c31; --gh: #6fc39a; --ai: #e8946d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .lead { color: var(--sub); margin: 0 0 28px; }
+  h2 { font-size: 15px; color: var(--sub); font-weight: 600; margin: 32px 0 10px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  a {
+    display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--card); color: inherit; text-decoration: none;
+  }
+  a:hover, a:focus-visible { border-color: var(--sub); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .name { font-weight: 600; }
+  .host { font-size: 12px; white-space: nowrap; }
+  .host.gh { color: var(--gh); }
+  .host.ai { color: var(--ai); }
+  .desc { color: var(--sub); font-size: 14px; margin-top: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>yongbard 링크 모음</h1>
+  <p class="lead">취미로 만든 게임과 페이지들. Claude 아티팩트 링크는 로그인해야 열릴 수 있습니다.</p>
+  <div id="list"></div>
+</main>
+<script>
+// 새 링크는 아래 배열에 한 줄 추가. group 이 같은 것끼리 묶여 나온다.
+const LINKS = [
+  ["게임", "판타지 랜덤 디펜스", "https://yongbard.github.io/fantasy-defense/", "유닛을 뽑고 조합해 40라운드를 막는 폰 랜덤 디펜스"],
+  ["게임", "낙서 코스터", "https://yongbard.github.io/coaster-craft/", "부품을 조립해 롤러코스터를 짓는 폰 2D 게임"],
+  ["게임", "칼끝 결투", "https://yongbard.github.io/blade-duel/", "튕겨내고 자세를 무너뜨려 끝내는 폰 3D 1:1 무협 결투"],
+  ["게임", "보스 레이드", "https://yongbard.github.io/boss-raid/", "캐릭터를 골라 보스를 잡는 유즈맵풍 폰 2D 게임"],
+  ["게임", "다섯 낱자", "https://yongbard.github.io/jamo-word/", "자음·모음 다섯 개로 된 낱말을 여섯 번 안에 맞히기"],
+  ["게임", "마을 수사록", "https://yongbard.github.io/village-case/", "용의자 진술에서 거짓을 가려 주범을 잡는 추리 퍼즐"],
+  ["게임", "진화하는 세계", "https://yongbard.github.io/evo-world/", "신경망 뇌를 가진 동물들이 진화하는 시뮬레이션"],
+  ["게임", "파티 RPG", "https://yongbard.github.io/party-rpg/", "폰 세로 화면 3D 자동 전투 파티 RPG"],
+  ["게임", "게이트 군단", "https://yongbard.github.io/gate-legion/", "숫자 게이트(+10, ×2)를 지나는 군단 디펜스"],
+  ["게임", "운명의 탑", "https://claude.ai/artifact/BHueLYrg3QWqwqG5riPc1i", "주사위를 기술 칸에 끼워 싸우는 턴제 로그라이트"],
+  ["게임", "옵티마 공방", "https://claude.ai/artifact/McNbF9ivH9faokYU6rTBXY", "팔에 명령을 짜 넣는 3D 기계 설계 퍼즐"],
+  ["게임", "프리즘 회랑", "https://claude.ai/artifact/KMXiRzXW19xZh55pUQgzwM", "거울을 돌려 광선을 수정까지 이끄는 3D 퍼즐"],
+  ["게임", "별길 원정", "https://claude.ai/artifact/14Cmr9ygn6EvNWnRk65jQX", "AI 와 겨루는 2인용 탐험 카드 게임"],
+  ["게임", "봉우리 원정대", "https://claude.ai/artifact/EadUmWPCcbn7ALyhiGgh71", ""],
+  ["게임", "다리 조립 시험판", "https://claude.ai/artifact/FEVwyNHQrxVRNs5p3UCY3u", "낙서 코스터 전에 만든 다리 조립 시험판"],
+  ["공략·가이드", "노멀 카링 수련장", "https://claude.ai/artifact/EwNshoWdfmtvQX3d5Go4TW", "메이플스토리 노멀 카링 패턴 퀴즈와 반응 연습"],
+  ["공략·가이드", "카링 공략 훈련소", "https://claude.ai/artifact/Th9AkisNXCUJLM2Ljegjnh", "메이플스토리 카링 공략"],
+  ["공략·가이드", "위얼링 몽크 1.0 가이드", "https://claude.ai/artifact/XwCWvAvbjX43FkXRAPDtna", ""],
+  ["공략·가이드", "비서 봇 사용 가이드", "https://claude.ai/artifact/6fsQyoHtHJwXgVDHH4uNQ3", "개인 텔레그램 비서 봇 쓰는 법"],
+  ["맛집·코스", "합정 파스타 피드", "https://claude.ai/artifact/WpTfrbBbZNQuA9vrnBEFLv", "합정·망원·상수 파스타 맛집을 사진 카드로"],
+  ["맛집·코스", "해방촌 저녁 코스", "https://claude.ai/artifact/A6enxws6FhXJXcCP29DNwW", ""],
+];
+
+const groups = {};
+for (const [group, name, url, desc] of LINKS) (groups[group] ??= []).push({ name, url, desc });
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+document.getElementById("list").innerHTML = Object.entries(groups).map(([group, items]) => `
+  <h2>${esc(group)}</h2>
+  <ul>${items.map(({ name, url, desc }) => {
+    const gh = url.includes("github.io");
+    return `<li><a href="${esc(url)}" target="_blank" rel="noopener">
+      <div class="top"><span class="name">${esc(name)}</span>
+        <span class="host ${gh ? "gh" : "ai"}">${gh ? "GitHub Pages" : "Claude 아티팩트"}</span></div>
+      ${desc ? `<div class="desc">${esc(desc)}</div>` : ""}
+    </a></li>`;
+  }).join("")}</ul>`).join("");
+</script>
+</body>
+</html>

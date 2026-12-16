@@ -1,0 +1,8 @@
+# HISTORY
+
+## 2026-12-16 링크 모음 페이지 만듦
+
+- 한 일: 취미 프로젝트 링크를 모으는 페이지 src/index.html 작성. 묶음 3개(게임, 공략·가이드, 맛집·코스), 링크마다 GitHub Pages / Claude 아티팩트 표시. 밝은·어두운 화면 둘 다.
+- 데이터: yongbeom 아래 각 프로젝트 README·HISTORY 의 링크, gh repo list yongbard, 내 Claude 아티팩트 목록. GitHub Pages 는 curl 로 200 인 것만 넣음(f1-race, ai-text-adventure 는 404 라 뺌). 게임 이름은 각 페이지의 title 그대로.
+- 설정: GitHub Actions 로 src/ 만 배포(빌드 없음). Node 로 페이지 스크립트를 돌려 링크 21개·묶음 3개가 나오는 것 확인.
+- 결과 파일: src/index.html, .github/workflows/pages.yml
