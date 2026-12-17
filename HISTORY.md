@@ -15,3 +15,7 @@
 ## 2026-12-16 링크 추가
 
 - 한 일: gene_league_261216 의 선수 그림 비교 시험판(Claude 아티팩트) 추가.
+
+## 2026-12-17 링크 추가
+
+- 한 일: gene_league_261216 의 게임(유전자 리그) GitHub Pages 배포 주소 추가. https://yongbard.github.io/gene-league/
