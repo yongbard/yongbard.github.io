@@ -27,3 +27,7 @@
 ## 2026-12-24 링크 추가
 
 - 한 일: boss_raid_3d_261224 의 게임(보스 레이드 3D) GitHub Pages 배포 주소 추가. https://yongbard.github.io/boss-raid-3d/
+
+## 2026-12-24 링크 추가
+
+- 한 일: hangang_race_261224 의 게임(한강 레이스) GitHub Pages 배포 주소 추가. https://yongbard.github.io/hangang-race/
