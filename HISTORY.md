@@ -19,3 +19,7 @@
 ## 2026-12-17 링크 추가
 
 - 한 일: gene_league_261216 의 게임(유전자 리그) GitHub Pages 배포 주소 추가. https://yongbard.github.io/gene-league/
+
+## 2026-12-24 링크 추가
+
+- 한 일: puzzle_box_261224 의 게임(잠긴 서재) GitHub Pages 배포 주소 추가. https://yongbard.github.io/locked-study/
