@@ -31,3 +31,7 @@
 ## 2026-12-24 링크 추가
 
 - 한 일: hangang_race_261224 의 게임(한강 레이스) GitHub Pages 배포 주소 추가. https://yongbard.github.io/hangang-race/
+
+## 2026-12-24 설명 고침
+
+- 한 일: 잠긴 서재 설명을 방 4개, 퍼즐 16개로 고침.
